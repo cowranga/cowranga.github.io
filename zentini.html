@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>zentini: a video calling app for 2 — cowranga</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #faf6f1;
+      --blush: #e8cfc4;
+      --warm-brown: #6b4c3b;
+      --text: #2a1f1a;
+      --muted: #8a7068;
+      --border: #d9c8be;
+      --accent: #c17f5e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    nav {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--warm-brown);
+      text-decoration: none;
+    }
+    nav .back {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    nav .back:hover { color: var(--accent); }
+    header {
+      max-width: 680px;
+      margin: 5rem auto 2rem;
+      padding: 0 2rem;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--warm-brown);
+      margin-bottom: 2rem;
+    }
+    .callout {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      padding: 0 2rem;
+    }
+    .callout-inner {
+      background: #f5ede8;
+      border-radius: 4px;
+      padding: 1.1rem 1.4rem;
+      font-size: 0.95rem;
+      color: var(--warm-brown);
+      font-style: italic;
+    }
+    .tldr {
+      max-width: 680px;
+      margin: 0 auto 1rem;
+      padding: 0 2rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .tldr a { color: var(--accent); }
+    hr {
+      max-width: 680px;
+      margin: 2rem auto;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+    article {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--warm-brown);
+      margin: 3rem 0 1rem;
+    }
+    p { margin-bottom: 1.4rem; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { margin: 0.5rem 0 1.4rem 1.5rem; }
+    li { margin-bottom: 0.3rem; }
+    .signature {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--warm-brown);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="https://cowranga.github.io">cowranga</a>
+    <a href="https://cowranga.github.io" class="back">← back</a>
+  </nav>
+
+  <header>
+    <h1>zentini: a video calling app for 2</h1>
+  </header>
+
+  <div class="tldr">
+    TLDR: <a href="http://github.com/cowranga/zentini">GitHub - cowranga/zentini: a video calling platform for 2</a><br>
+    P.S- wait for a few seconds while creating a call link, it takes time to come up with one :)
+  </div>
+
+  <div class="callout">
+    <div class="callout-inner">
+      📌 This is an ongoing build journal documenting the building and improving of Zentini from scratch. Written for recruiters, product folks, and anyone curious about what it actually looks like to build something you care about.
+    </div>
+  </div>
+
+  <hr>
+
+  <article>
+
+    <h2>What is Zentini?</h2>
+
+    <p>In the summer of 2024, when I was interning at <a href="http://swecha.org">Swecha</a> as a technical writer, I was in a long distance relationship. One of the most annoying things about it was the lack of proper choices for video calling, especially for laptops. Facetime on Mac was broken, it never worked as intended and was buggy as hell. Whatsapp VCing was no better. The only proper option left was Gmeet. Which was mostly used for work anyways. I then realised there was not really any good alternative for video calls with friends and loved ones. All the options in the market were geared towards corporates. I then wanted to build a video calling platform specifically for people in long distance, or friends etc, which had a UI which didn't remind one of work (I don't a raise my hand option while video calling my girlfriend?)</p>
+
+    <p>One of the first things I had done was document a list of pain points (which annoyed us personally), and a list of features we wish we had in the ideal VCing app. A screenshot of that pdf is here:</p>
+
+    <p>Well, obviously it wasn't too polished or professional or technical by any means, and it is only a first and final draft of the doc I made back then.</p>
+
+    <p>Nothing really happened for a couple years after that, and I didn't actively think about it until now…</p>
+
+    <p>Enter Claude Code</p>
+
+    <p>I ended up getting my hands on claude code finally, and wanted to try it out to build a real product, when I remembered that I actually had an idea which I could finally bring to life! After a few sessions, my idea finally came to life in front of my eyes. It felt pretty cool, and the fact that I could bring an idea into life just with a powerful tool and english was super fascinating.</p>
+
+    <p>My main aim was to build something that actually works, and focus on the tinier details and aesthetics at a later stage, which I did. Here's some more details and screenshots of the tool-</p>
+
+    <p>Some main features I have implemented for now:</p>
+    <ul>
+      <li>Basic HD video calling (for 2 people only)</li>
+      <li>No account or signup needed, just create a room link and share it to join</li>
+    </ul>
+
+    <p>To use the tool, go to <a href="http://zentini.vercel.app">http://zentini.vercel.app</a> and start your first video call with your loved ones!</p>
+
+    <p>P.S- I would appreciate any user feedback on this, I intend to constantly improve this and eventually make it a full fledged video calling experience for long distance couples. Use it to catch up with your partner, or make it official with your long distance situationship (lol)</p>
+
+    <p>If you are a designer, developer or anyone in between with some pointers on how I can improve it, please reach out to me, I'm quite approachable :)</p>
+
+    <p>I intend to keep on writing more here as I build and add more new features. Until then, byeee</p>
+
+    <div class="signature">
+      <p>Gauranga</p>
+      <p style="font-family: 'Jost', sans-serif; font-size: 0.9rem; font-style: normal;">LinkedIn: <a href="https://www.linkedin.com/in/gaurangakumar/">www.linkedin.com</a></p>
+    </div>
+
+  </article>
+
+  <footer>
+    © cowranga · <a href="https://cowranga.github.io">home</a>
+  </footer>
+
+</body>
+</html>
